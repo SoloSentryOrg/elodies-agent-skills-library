@@ -18,7 +18,9 @@ A collection of reusable Agent Skills maintained by SoloSentry for public review
 
 ## Using a skill
 
-Each skill is stored in its own directory directly under the repository root. Copy the required skill directory into an approved Agent Skills location without modifying its internal structure. Review the skill, its references, scripts, assets, provenance, and requested tool access before use.
+The writing guidance under `.agents/skills/iso-24495-plain-language/` is for work on this repository. It is separate from released library packages.
+
+Each library skill is stored in its own directory directly under the repository root. Copy the required skill directory into an approved Agent Skills location without modifying its internal structure. Review the skill, its references, scripts, assets, provenance, and requested tool access before use.
 
 ## Adding or changing skills
 
