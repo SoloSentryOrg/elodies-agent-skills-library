@@ -13,7 +13,8 @@
 
 ## Skill requirements
 
-- Use a lowercase hyphenated directory directly under the repository root.
+- Place library skills in lowercase hyphenated directories directly under the repository root.
+- Reserve `.agents/skills/iso-24495-plain-language/` for repository writing guidance. Validate its instructions and UI metadata alongside the library packages.
 - Include a valid `SKILL.md` with `name`, `description`, and a quoted semantic version at `metadata.version` in YAML frontmatter.
 - Make the frontmatter name match the directory name.
 - Start maintained skills at `1.0.0`. Increment the major version for incompatible behavior or output-contract changes, the minor version for backward-compatible capability or assessment-scope additions, and the patch version for backward-compatible corrections. Update the version in the same pull request as the release change.

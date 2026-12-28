@@ -1,0 +1,4 @@
+interface:
+  display_name: "ISO 24495-1 Plain Language"
+  short_description: "Draft and review text using public plain language guidance"
+  default_prompt: "Use $iso-24495-plain-language to review this draft for its intended readers and suggest specific edits."

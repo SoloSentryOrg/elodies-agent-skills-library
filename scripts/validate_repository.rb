@@ -13,6 +13,23 @@ secret_patterns = {
   "AWS access key" => /\bAKIA[0-9A-Z]{16}\b/,
   "private key" => /-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----/
 }.freeze
+# This checkout has a single repository-scoped writing skill. Validate its
+# complete layout before reading any files, including optional UI metadata.
+bundle = ROOT.join(".agents/skills/iso-24495-plain-language")
+{
+  ROOT.join(".agents") => %w[skills],
+  ROOT.join(".agents/skills") => %w[iso-24495-plain-language],
+  bundle => %w[SKILL.md agents],
+  bundle.join("agents") => %w[openai.yaml]
+}.each do |dir, children|
+  unless !dir.symlink? && dir.directory? && dir.children.map { |c| c.basename.to_s }.sort == children
+    abort "missing or unexpected repository skill path"
+  end
+end
+[bundle.join("SKILL.md"), bundle.join("agents/openai.yaml")].each do |file|
+  abort "invalid repository skill file" if file.symlink? || !file.file?
+end
+
 ROOT.find do |path|
   next if path.directory? || path.to_s.include?("/.git/")
 
@@ -42,7 +59,7 @@ ROOT.find do |path|
   end
 end
 
-reserved = %w[.git .github scripts]
+reserved = %w[.git .github scripts .agents]
 skill_roots = ROOT.children.select do |path|
   path.directory? && !reserved.include?(path.basename.to_s) && path.join("SKILL.md").file?
 end.sort
@@ -54,6 +71,7 @@ ROOT.children.select(&:directory?).each do |path|
   errors << "unexpected root directory without SKILL.md: #{path.basename}"
 end
 
+skill_roots << bundle
 skill_roots.each do |skill_root|
   skill_file = skill_root.join("SKILL.md")
   unless skill_file.file?
